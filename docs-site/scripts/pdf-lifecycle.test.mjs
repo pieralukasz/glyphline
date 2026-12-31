@@ -1,14 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { after, before, test } from "node:test";
+import { build } from "esbuild";
 import { chromium } from "playwright";
 
-// Vite already owns esbuild; no docs build or development server is needed.
-const require = createRequire(import.meta.url);
-const { build } = createRequire(require.resolve("vite/package.json"))(
-  "esbuild",
-);
+// esbuild bundles the component alone; no docs build or development server is needed.
 const source = readFileSync(
   new URL("../src/components/demo/pdf.tsx", import.meta.url),
   "utf8",
